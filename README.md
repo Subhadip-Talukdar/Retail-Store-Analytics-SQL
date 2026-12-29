@@ -47,7 +47,7 @@ A multi-channel retailer operating across **e-Shop**, **Flagship stores**, **MBR
 ## 4. Repository Structure
 
 ```text
-Retail-Store-SQL/
+Retail-Store-Analytics-SQL/
 ├── Data/
 │   ├── Customer.csv
 │   ├── Transactions.csv
