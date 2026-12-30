@@ -122,13 +122,13 @@ Automated SQL checks in **`SQL/03_tests.sql`** verify integrity across the clean
 | 7 | Revenue Reconciliation | `gross_sales + return_amt = net_revenue` | `Equal` | **PASS** |
 
 
-
 ## 8. Key Findings
 
-- **Clean Dataset & Returns:** The database contains **5,647 customers**, **23 product category/subcategory mappings**, and **23,040 clean transactions** (after removing 13 duplicates), including **2,164 return transactions** (~9.4% of clean rows; 2,175 `transaction_id`s appear as both a sale and a return).
-- **Time Range:** Transactions span from **2011-01-25** to **2014-02-28** — **1,130 days** (**37.1 months** / **3.09 years**).
-- **Top Channel (`e-Shop`):** **e-Shop** is the dominant channel by both volume and value, generating **9,304 transactions**, **22,790 net units**, and **₹19,842,623.13** in net revenue.
-- **Customer Base:** Out of 5,647 customers, **2,892 are Male**, **2,753 are Female**, and **2 are Unknown**. **`city_code = 3`** has the highest customer count (**595 customers**).
+- **Clean Dataset & Returns:** The database contains **5,647 customers**, **23 product category/subcategory mappings**, and **23,040 clean transactions** (after removing 13 exact duplicates), including **2,164 return transactions** (~9.4% of clean rows).
+- **Gross vs. Net Revenue:** Gross sales total **~₹54.5 M**, returns **~−₹5.9 M** (10.8% of gross), and net revenue **~₹48.6 M**.
+- **Time Range & Yearly Trend:** Transactions span from **2011-01-25** to **2014-02-28** — **1,130 days** (**37.1 months** / **3.09 years**). Net revenue was flat across full years: **~₹14.7 M** (2011), **~₹15.9 M** (2012), and **~₹15.7 M** (2013); 2014 contains only Jan–Feb.
+- **Top Channel (`e-Shop`):** **e-Shop** is the dominant channel by both volume and value, generating **9,304 transactions**, **22,790 net units**, and **₹19,842,623.13** in net revenue (~2× each of Flagship, MBR, and TeleShop).
+- **Customer Base:** Out of 5,647 customers, **2,892 are Male**, **2,753 are Female**, and **2 are Unknown**. **`city_code = 3`** has the highest customer count (**595 customers**). Customer ages range from **21–44** at the end of the data (median age **33**).
 - **Product Lookups & Order Size:** `DIY` belongs to the **Books** category. The 6 subcategories under Books are `Comics`, `DIY`, `Fiction`, `Non-Fiction`, `Children`, and `Academic`. The maximum quantity ordered in a single transaction is **5**.
 - **Category & Channel Net Revenue:**
   - **Electronics + Books** combined net revenue: **₹23,563,298.46**.
